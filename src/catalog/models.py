@@ -51,6 +51,7 @@ class Classroom:
 class Catalog:
     def __init__(self):
         self._item = {}
+        self._by_category = {}
 
     def add(self, item):
         if not isinstance(item, Classroom):
@@ -58,6 +59,12 @@ class Catalog:
         if item.id in self._item:
             raise DuplicateIdError("id должен быть уникальным")
         self._item[item.id] = item
+
+        cat = item.category
+        if cat not in self._by_category:
+            self._by_category[cat] = set()
+
+        self._by_category[cat].add(item.id)
 
     def get(self, item_id):
         if item_id in self._item:
@@ -67,17 +74,23 @@ class Catalog:
 
     def remove(self, item_id):
         try:
+            item = self._item[item_id]
             del self._item[item_id]
+            cat = item.category
+            self._by_category[cat].remove(item_id)
+
+            if not self._by_category[cat]:
+                del self._by_category[cat]
         except KeyError:
             raise ObjectNotFoundError(
                 "нет аудитории с этим id") from None
 
     def find_by_category(self, category):
+        if category not in self._by_category:
+            return []
         kab_category = []
-        for item_id in self._item:
-            kab = self._item[item_id]
-            if kab.category == category:
-                kab_category.append(kab)
+        for item_id in self._by_category[category]:
+            kab_category.append(self._item[item_id])
         return kab_category
 
     def find_by_name(self, query):
@@ -99,6 +112,7 @@ class Catalog:
 
     def load(self, path):
         new_item = {}
+        new_by_category = {}
         try:
             with open(path, "r", encoding="utf-8") as f:
                 doc = json.load(f)
@@ -119,7 +133,13 @@ class Catalog:
             if obj.id in new_item:
                 raise DuplicateIdError("id должен быть уникален")
             new_item[obj.id] = obj
+            cat = obj.category
+            if cat not in new_by_category:
+                new_by_category[cat] = set()
+            new_by_category[cat].add(obj.id)
+
         self._item = new_item
+        self._by_category = new_by_category
 
 
     def save(self, path):

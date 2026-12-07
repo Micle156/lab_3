@@ -68,3 +68,12 @@ def test_catalog_11(catalog_with_item):
     ids1 = [item.id for item in catalog_with_item]
     ids2 = [item.id for item in catalog_with_item]
     assert(ids1 == ids2 == ["A-101", "K-202", "C-303"])
+
+def test_catalog_12(empty_catalog):
+    obj = Classroom("A", "Лекция", "Лекционная", 1999, 2, "A")
+    empty_catalog.add(obj)
+    assert "A" in empty_catalog._by_category["Лекционная"]
+
+def test_catalog_13(catalog_with_item):
+    catalog_with_item.remove("K-202")
+    assert "K-202" not in catalog_with_item._by_category.get("лаборатория", set())

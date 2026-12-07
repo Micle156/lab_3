@@ -51,25 +51,10 @@ pip install -e .
 ```
 
 ## Запуск
-в __main__.py:
-```python
-cat = Catalog() #создание пустого каталога
-obj = Classroom("id", "name", "category", year, floor, "section") #создание аудитории
-cat.add(obj) # добавление в каталог аудитории
-cat.get("id") # поиск аудитории по id
-cat.remove("id") # удаление аудитории с введённым id
-cat.find_by_category("category") # поиск аудитории по категории
-cat.find_by_name(query) # поиск по запросу по имени
-len(cat) # количество аудиторий в каталоге
-for room in cat: # возвращает объекты Classroom, итерация в порядке добавления
-"id" in cat # возвращает True/False
-cat.save(path) # сохраняет весь каталог в файл path и добавляет format_version
-cat.load(path) # считывает json файл, заменяет данные в каталоге данными из файла
-```
-в консоли из папки src:
 ```bash
 python -m catalog
 ```
+- после запуска введите help 
 
 ## Команды проверки
 в консоли из папки lab_3
